@@ -1,0 +1,27 @@
+IN MIDDLE ROUTER:
+Router>enable 
+Router#configure 
+Router(config)#interface gigabitEthernet 0/1
+Router(config-if)#ip address 192.168.10.1 255.255.255.252
+Router(config-if)#exit 
+Router(config)#interface gigabitEthernet 0/0
+Router(config-if)#no shutdown 
+Router(config-if)#ip address 192.168.20.1 255.255.255.252
+Router(config-if)#exit 
+Router(config)#router eigrp 1
+Router(config-router)#network 192.168.20.0
+Router(config-router)#
+%DUAL-5-NBRCHANGE: IP-EIGRP 1: Neighbor 192.168.20.2 (GigabitEthernet0/0) is up: new adjacency
+
+Router(config-router)#exit 
+Router(config)#router ospf 1
+Router(config-router)#network 192.168.10.0 0.0.0.3 area 0
+Router(config-router)#
+01:01:06: %OSPF-5-ADJCHG: Process 1, Nbr 192.168.10.2 on GigabitEthernet0/1 from LOADING to FULL, Loading Done
+
+Router(config-router)#exit 
+Router(config)#router eigrp 1
+Router(config-router)#redistribute ospf 1 metric 1 1 1 1 1
+Router(config-router)#exit 
+Router(config)#router ospf 1
+Router(config-router)#redistribute eigrp 1 subnets 
